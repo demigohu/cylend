@@ -1,0 +1,22 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+fs_permissions = [{ access = "read-write", path = "./" }]
+
+########################################
+## Network configuration
+########################################
+
+['rpc_endpoints']
+# Mantle Sepolia RPC URL, dibaca dari environment variable MANTLE_SEPOLIA_RPC_URL.
+mantle_sepolia = "${MANTLE_SEPOLIA_RPC_URL}"
+
+[etherscan]
+# Konfigurasi Etherscan untuk Mantle Sepolia.
+# Gunakan chain-id Mantle Sepolia (5003) sebagai key agar bisa dipakai dengan
+# flag `--chain-id 5003`.
+5003 = { key = "${ETHERSCAN_API_KEY_MANTLE_SEPOLIA}", url = "https://explorer.sepolia.mantle.xyz/api" }
+
+# Lihat opsi konfigurasi lain di:
+# https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
